@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask My Course</title>
+<style>
+:root{--maroon:#7a0019;--ink:#1d1d1d;--muted:#5a5a5a;--line:#d6d2cc;--bg:#faf8f5;--ok:#1f6b3a;--bad:#a3201d;--hl:#ffe08a}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Times New Roman",Times,"Liberation Serif",serif;color:var(--ink);background:var(--bg);font-size:18px;line-height:1.45}
+header{background:var(--maroon);color:#fff;padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+header img{height:60px}
+header .t{text-align:center;flex:1}
+header h1{margin:0;font-size:30px}
+header p{margin:0;font-size:19px;font-style:italic}
+main{max-width:1150px;margin:0 auto;padding:14px 16px 30px}
+.flow{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 14px}
+.flow div{flex:1;min-width:180px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:16px}
+.flow b{font-size:17px}
+.grid{display:grid;grid-template-columns:280px 1fr;gap:16px;align-items:start}
+@media(max-width:820px){.grid{grid-template-columns:1fr}header img{height:40px}header h1{font-size:24px}}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin-bottom:14px}
+h2{font-size:20px;margin:0 0 6px;color:var(--maroon)}
+.task{padding:6px 0;border-bottom:1px solid #eee;font-size:16px}
+.task:last-of-type{border-bottom:0}
+.task .n{display:inline-block;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--maroon);color:var(--maroon);text-align:center;line-height:21px;font-weight:bold;margin-right:6px;font-size:14px}
+.task.done .n{background:var(--ok);border-color:var(--ok);color:#fff}
+.task.done{color:var(--ok)}
+input[type=text],select{font-family:inherit;font-size:18px;padding:7px 10px;border:1px solid #b9b3aa;border-radius:6px;width:100%;background:#fff}
+button{font-family:inherit;font-size:17px;padding:7px 14px;border-radius:6px;border:1px solid var(--maroon);background:#fff;color:var(--maroon);cursor:pointer;white-space:nowrap}
+button.main{background:var(--maroon);color:#fff}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.row input{flex:1;min-width:200px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center}
+.chips button{font-size:15px;padding:3px 10px;border-color:var(--line);color:var(--ink);white-space:normal}
+.res{border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:8px 0;background:#fff}
+.res.top{border:2px solid var(--maroon)}
+.res .h{display:flex;justify-content:space-between;gap:10px;font-weight:bold}
+.bar{height:7px;background:#eee;border-radius:4px;margin:5px 0}
+.bar i{display:block;height:7px;background:var(--maroon);border-radius:4px}
+mark{background:var(--hl);padding:0 2px}
+.added{background:#cfe9d6;padding:0 2px}
+.small{font-size:15px;color:var(--muted)}
+.msg{padding:8px 12px;border-radius:6px;margin-top:10px;font-size:17px}
+.msg.ok{background:#e3f2e7;color:var(--ok)}
+.msg.bad{background:#f8e4e2;color:var(--bad)}
+.msg.info{background:#f2efe9}
+pre{white-space:pre-wrap;font-family:inherit;font-size:16px;background:#f6f3ee;border:1px solid var(--line);border-radius:6px;padding:10px;margin:8px 0 0;max-height:300px;overflow:auto}
+.hide{display:none}
+details summary{cursor:pointer;color:var(--maroon);font-weight:bold}
+.note{font-size:15px;padding:5px 0;border-bottom:1px solid #eee}
+.err{color:var(--bad);font-size:15px;margin-top:4px}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+@media(max-width:600px){.ba{grid-template-columns:1fr}}
+.ba div{border-radius:8px;padding:10px 12px}
+.ba .b{background:#f8e4e2;border:1px solid #e3b5b1}
+.ba .a{background:#e3f2e7;border:1px solid #a9d3b5}
+.ba b{display:block}
+.caption{text-align:center;font-style:italic;margin-top:10px}
+footer{text-align:center;font-size:14px;color:var(--muted);padding:8px}
+</style>
+</head>
+<body>
+<header>
+  <img src="logo-iiitk-white-text.png" alt="IIIT Kottayam">
+  <div class="t"><h1>Ask My Course</h1><p>Ask it. Break it. Fix it.</p></div>
+  <img src="logo-factsh-white.png" alt="FACTS-H Lab">
+</header>
+<main>
+<div class="flow">
+  <div><b>1. Ask.</b> Type a question about the course.</div>
+  <div><b>2. Search.</b> The assistant finds up to three notes by matching keywords.</div>
+  <div><b>3. Prepare.</b> It builds the prompt for an AI such as ChatGPT. This page does not write the answer.</div>
+</div>
+<div class="grid">
+<div>
+  <div class="card">
+    <h2>Your tasks</h2>
+    <div class="row" style="margin-bottom:6px"><span class="small">Group</span><input type="text" id="group" placeholder="Group number" style="min-width:0" oninput="document.getElementById('gerr').textContent=''"></div>
+    <div id="gerr" class="err"></div>
+    <div class="task" id="t1"><span class="n">1</span><b>Ask it.</b> Ask three different questions. Check whether the top note is correct. <span id="c1">(0 of 3)</span></div>
+    <div class="task" id="t2"><span class="n">2</span><b>Break it.</b> Find a question for which the assistant retrieves the wrong note.</div>
+    <div class="task" id="t3"><span class="n">3</span><b>Fix it.</b> Add a few words to the correct note. Search again.</div>
+    <div class="task" id="t4"><span class="n">4</span><b>Save it.</b> Download your assistant card.</div>
+    <div style="margin-top:8px"><button onclick="toggle('hint')">Need a hint?</button></div>
+    <div id="hint" class="hide msg info">To break it, try a short form such as <b>XAI</b> or <b>CNN</b>, different words for the same idea (for example "getting worse over time" instead of "drift"), or a question in Malayalam or Hindi.</div>
+    <div class="small" style="margin-top:8px">Finished early? Ask another question about the same idea. Does your fix still help?</div>
+  </div>
+  <div class="card">
+    <details><summary>See all 33 notes</summary><div id="allnotes"></div></details>
+  </div>
+</div>
+<div>
+  <div class="card">
+    <h2>Ask a question</h2>
+    <div class="row"><input type="text" id="q" placeholder="What is drift?" onkeydown="if(event.key==='Enter')ask()" oninput="document.getElementById('qerr').textContent=''"><button class="main" onclick="ask()">Ask</button></div>
+    <div id="qerr" class="err"></div>
+    <div class="chips"><span class="small">Try:</span>
+      <button onclick="tryQ(this)">What is precision?</button>
+      <button onclick="tryQ(this)">Should AI run in the cloud or on the phone?</button>
+      <button onclick="tryQ(this)">Why is accuracy misleading?</button>
+    </div>
+  </div>
+  <div id="out" class="hide">
+    <div class="card">
+      <h2>Notes found</h2>
+      <div class="small" id="qwords"></div>
+      <div id="results"></div>
+      <div id="verdictbox">
+        <div class="small" style="margin-top:6px">Does the top note answer your question?</div>
+        <div class="row" style="margin-top:6px"><button onclick="verdict(true)">Right note</button><button onclick="verdict(false)">Wrong note</button></div>
+      </div>
+      <div id="vmsg"></div>
+      <details style="margin-top:10px"><summary>View the AI prompt</summary>
+        <div class="small" style="margin-top:6px">The assistant puts your question and the notes it found into this prompt:</div>
+        <pre id="prompt"></pre>
+        <div class="row" style="margin-top:8px"><button onclick="copyText($('prompt').textContent,'copied')">Copy prompt</button><span class="small" id="copied"></span></div>
+      </details>
+    </div>
+    <div class="card hide" id="fixcard">
+      <h2>Fix it</h2>
+      <div class="small">Choose the correct note for this question:</div>
+      <select id="target" onchange="document.getElementById('ferr').textContent=''"></select>
+      <div class="small" style="margin-top:8px">Add words that help the search find it:</div>
+      <div class="row"><input type="text" id="addw" placeholder="worse over time" oninput="document.getElementById('ferr').textContent=''"><button class="main" onclick="applyFix()">Add and search again</button></div>
+      <div id="ferr" class="err"></div>
+      <div id="fmsg"></div>
+      <div id="confirmbox" class="hide">
+        <div class="small" style="margin-top:8px">Does this note really answer your question?</div>
+        <div class="row" style="margin-top:6px"><button onclick="confirmFix(true)">Yes, it is relevant</button><button onclick="confirmFix(false)">No, not really</button></div>
+      </div>
+    </div>
+    <div class="card hide" id="bacard">
+      <h2>Before and after</h2>
+      <div><b>Question:</b> <span id="baq"></span></div>
+      <div class="ba">
+        <div class="b"><b>Before</b><span id="bab"></span></div>
+        <div class="a"><b>After</b><span id="baa"></span></div>
+      </div>
+      <div style="margin-top:8px"><b>Words added:</b> <span id="baw" class="added"></span></div>
+      <div class="caption">Same question. Same search. Better notes, better retrieval.</div>
+      <div class="row" style="margin-top:10px"><button onclick="copyText(fixed.p0,'bacopy')">Copy original prompt</button><button onclick="copyText(fixed.p1,'bacopy')">Copy corrected prompt</button><span class="small" id="bacopy"></span></div>
+      <div class="row" style="margin-top:10px"><button class="main" onclick="downloadCard()">Download card</button><button onclick="resetAll()">Start again</button></div>
+      <div id="cerr" class="err"></div>
+    </div>
+  </div>
+</div>
+</div>
+</main>
+<footer>AICTE QIP PG Programme in AI &amp; DS &middot; IIIT Kottayam &middot; FACTS-H Lab &middot; Nothing you type leaves this page.</footer>
+<script>
+const BASE_NOTES = [{"id": 1, "topic": "Model and system", "text": "A trained model is only one part of an AI system. The system also needs data collection, checks on the input, a user interface, storage, monitoring and a plan for what happens when the model is wrong."}, {"id": 2, "topic": "Goals", "text": "Before building, write down the goal in plain words and decide how success will be measured. For a student early-warning system the goal is to help students who may fail, not just to get high accuracy."}, {"id": 3, "topic": "Accuracy", "text": "Accuracy is the share of all predictions that are correct. It can be misleading when one outcome is rare: if only 5 out of 100 students fail, a model that always predicts pass is 95 percent accurate and still useless."}, {"id": 4, "topic": "Precision and recall", "text": "Precision asks: of the students the model flagged, how many really needed help? Recall asks: of the students who really needed help, how many did the model flag? Raising one often lowers the other."}, {"id": 5, "topic": "Confusion matrix", "text": "A confusion matrix is a small table that counts four results: correct flags, false alarms, missed cases and correct passes. It shows which kind of mistake the model makes, not just how many."}, {"id": 6, "topic": "Trade-offs", "text": "Choosing a model is a trade-off. A simple model such as a decision tree is easy to explain and fast; a large neural network may be more accurate but needs more data, more computing power and is harder to explain."}, {"id": 7, "topic": "Mistakes", "text": "Every model makes mistakes. A false alarm flags someone who did not need help; a missed case fails to flag someone who did. Decide in advance which mistake is worse for your problem."}, {"id": 8, "topic": "Threshold", "text": "Most models give a score, and a threshold turns the score into a decision. Lowering the threshold catches more real cases but also raises more false alarms."}, {"id": 9, "topic": "Handling mistakes", "text": "Design for mistakes: let users correct the AI, show how sure the model is, send unclear cases to a person, and keep a record so errors can be studied later."}, {"id": 10, "topic": "Architecture", "text": "The usual parts of an AI system are: data source, preprocessing, the model service, an interface that calls it, storage of predictions, and monitoring. Drawing these boxes helps find where a failure can happen."}, {"id": 11, "topic": "Cloud or device", "text": "A model can run in the cloud or on the device itself. The cloud gives more computing power; running on the phone or machine can work without internet, can reduce delay and can help keep data private, although it does not guarantee either."}, {"id": 12, "topic": "Batch or online", "text": "Batch prediction runs on many records together at fixed times, such as every night. Online prediction answers one request at a time, immediately, such as when a teacher opens a student's page."}, {"id": 13, "topic": "Deployment", "text": "Deployment means putting the model into real use. Save the trained model, give each release a version number, check every input before prediction, and keep the old version ready in case the new one fails."}, {"id": 14, "topic": "Drift", "text": "After launch, the data can slowly change, for example when attendance rules change or a new batch of students joins. This is called drift. The model may then perform worse even though nobody changed the code."}, {"id": 15, "topic": "Monitoring", "text": "Monitoring means watching the model after launch: how many cases it flags each week, how its inputs are changing and how often it is right. When the numbers move unexpectedly, retrain or roll back."}, {"id": 16, "topic": "Domain-specific AI", "text": "A general model does not know your field. Medical, civil or agricultural data look different, need expert labelling, have different costs of mistakes and may need approval from a regulator."}, {"id": 17, "topic": "Transfer learning", "text": "Transfer learning reuses a model already trained on millions of general images and retrains only the last layer, or a few more layers, on a small set of photos from your field, such as tomato leaves. It saves data and time."}, {"id": 18, "topic": "Lab and field", "text": "A model can score very well on clean laboratory photos and badly on real field photos with mixed backgrounds, shadows and different cameras. Always test on data that looks like the real place of use."}, {"id": 19, "topic": "Fairness", "text": "An AI system is unfair when it works worse, or makes more harmful mistakes, for one group of people than for another, for example day scholars compared with hostel students."}, {"id": 20, "topic": "Proxy", "text": "Deleting a sensitive column does not remove bias if another column carries the same information. Travel time, for example, can act as a proxy for where a student lives."}, {"id": 21, "topic": "Fairness measures", "text": "Different fairness measures, such as equal flag rates and equal miss rates across groups, usually cannot all be met at the same time. The team must choose which one matters most and say why."}, {"id": 22, "topic": "Explainability", "text": "Explainability means showing which factors influenced a model's prediction, so a person can check it. An explanation does not necessarily show the true cause. It answers three questions: what did the model learn, why did it predict this case, and can the explanation help a decision?"}, {"id": 23, "topic": "Heatmap", "text": "For images, Grad-CAM produces a heatmap showing which part of the photo influenced the prediction most. A heatmap shows what influenced the model; it does not prove that the prediction is correct."}, {"id": 24, "topic": "Smallest change", "text": "A counterfactual explanation tells the smallest change that would flip the decision, for example: if attendance rose from 62 to 75 percent, the student would no longer be flagged."}, {"id": 25, "topic": "Trust", "text": "Over-reliance happens when people accept the AI's suggestion even when it is wrong. Showing confidence alone does not fix this. Good design also gives reasons, shows when the AI is often wrong and asks the person to decide, so that trust matches how reliable the AI really is."}, {"id": 26, "topic": "Human role", "text": "AI can automate a decision, prompt a person with a suggestion, or only annotate information for a person to use. For high-stakes decisions about students or patients, a person should make the final decision."}, {"id": 27, "topic": "Reading text", "text": "To read text, a language model first splits it into small pieces called tokens and turns each token into a list of numbers. Words and sentences with similar meanings tend to get similar numbers, and the surrounding words also change the meaning."}, {"id": 28, "topic": "Made-up answers", "text": "A chatbot predicts the next likely words; by itself it does not look up facts. It can produce confident, fluent answers that are false, including references to papers or court cases that do not exist. Some chatbots also search the web, but their answers can still be wrong. Always verify."}, {"id": 29, "topic": "Answering from notes", "text": "A course assistant can first search a set of notes for the passages closest to the question and then ask a language model to answer only from those passages. This is called retrieval-augmented generation."}, {"id": 30, "topic": "Seeing", "text": "Vision models do three kinds of work: classification says what is in the whole picture, detection draws a box around each object, and segmentation labels every pixel, such as road, building or water in a satellite image."}, {"id": 31, "topic": "Sensors", "text": "Robots and self-driving vehicles sense the world with cameras, LiDAR and radar. Cameras are cheap but struggle in rain and darkness, LiDAR measures distance precisely but costs more, and radar works in fog but gives less detail."}, {"id": 32, "topic": "Sense, plan, act", "text": "A robot works in a loop: sense the surroundings, plan the next move, act, and then sense again. A robot that follows a fixed plan without sensing again will fail when something in the room moves."}, {"id": 33, "topic": "Safety stop", "text": "When a robot cannot tell what is ahead, the safe choice is to stop and wait or ask a person. Warehouse and hospital robots are designed to stop when someone blocks their path."}];
+const STOP = new Set("a an the is are was were be been being of to in on for and or but if then so as at by with from into about this that these those it its it's what which who whom whose how why when where do does did can could should would will shall may might must i we you he she they them our your their my me us not no yes there here than too very just also only all any each some such more most other own same".split(" "));
+function stem(w) {
+  if (w.length > 5 && w.endsWith("ing")) return w.slice(0, -3);
+  if (w.length > 4 && w.endsWith("ed")) return w.slice(0, -2);
+  if (w.length > 3 && w.endsWith("s") && !w.endsWith("ss")) return w.slice(0, -1);
+  return w;
+}
+function tokens(text) {
+  return (text.toLowerCase().match(/[\p{L}\p{M}\p{N}]+/gu) || [])
+    .filter(w => !STOP.has(w) && (w.length > 1 || /\p{N}/u.test(w)))
+    .map(stem);
+}
+function buildIndex(notes) {
+  const docs = notes.map(n => tokens(n.topic + " " + n.text));
+  const df = new Map();
+  docs.forEach(d => new Set(d).forEach(t => df.set(t, (df.get(t) || 0) + 1)));
+  const avg = docs.reduce((s, d) => s + d.length, 0) / docs.length;
+  return { notes, docs, df, avg, N: docs.length };
+}
+function search(index, query, k = 3) {
+  const q = [...new Set(tokens(query))];
+  const k1 = 1.5, b = 0.75;
+  const res = index.docs.map((d, i) => {
+    let score = 0; const hits = [];
+    q.forEach(t => {
+      const f = d.filter(x => x === t).length;
+      if (!f) return;
+      const n = index.df.get(t);
+      const idf = Math.log(1 + (index.N - n + 0.5) / (n + 0.5));
+      score += idf * (f * (k1 + 1)) / (f + k1 * (1 - b + b * d.length / index.avg));
+      hits.push(t);
+    });
+    return { note: index.notes[i], score, hits };
+  });
+  return { qTokens: q, results: res.sort((a, b) => b.score - a.score).slice(0, k) };
+}
+
+
+let added = {}, index = buildIndex(BASE_NOTES);
+let askedSet = new Set(), last = null, broken = null, attempt = null, fixed = null;
+const $ = id => document.getElementById(id);
+const B = id => BASE_NOTES.find(b => b.id === id);
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function toggle(id){$(id).classList.toggle('hide')}
+function tryQ(b){$('q').value=b.textContent;ask()}
+function norm(q){return q.toLowerCase().replace(/[^\p{L}\p{M}\p{N}]+/gu,' ').trim()}
+function wordsOf(q){return (q.match(/[\p{L}\p{M}\p{N}]+/gu)||[]).filter(w=>tokens(w).length)}
+function highlight(text,hits){return esc(text).replace(/[\p{L}\p{M}\p{N}]+/gu,w=>{const t=tokens(w);return t.length&&hits.includes(t[0])?'<mark>'+w+'</mark>':w})}
+function fullText(id,map){map=map||added;return B(id).text+(map[id]?' '+map[id]:'')}
+function noteHTML(id,hits){let h=highlight(B(id).text,hits);if(added[id])h+=' <span class="added">'+highlight(added[id],hits)+'</span>';return h}
+function rebuild(){index=buildIndex(BASE_NOTES.map(n=>({...n,text:fullText(n.id)})))}
+function promptFor(q,r,map){
+  const used=r.results.filter(x=>x.score>0);
+  return 'Answer the question using only the notes below. If the notes do not contain the answer, reply: "This is not in the notes."\n\nQuestion: '+q+'\n\n'+(used.length?used.map((x,i)=>'Note '+(i+1)+' ('+x.note.topic+'): '+fullText(x.note.id,map)).join('\n\n'):'(No notes were found.)');
+}
+function resCard(x,top,max){
+  return '<div class="res'+(top?' top':'')+'"><div class="h"><span>'+(top?'Top note: ':'')+'#'+x.note.id+' '+esc(x.note.topic)+'</span><span class="small">match score '+x.score.toFixed(1)+'</span></div>'+
+    '<div class="bar"><i style="width:'+Math.round(100*x.score/max)+'%"></i></div><div>'+noteHTML(x.note.id,x.hits)+'</div>'+
+    '<div class="small">Matching words: '+x.hits.map(esc).join(', ')+'</div></div>';
+}
+function render(){
+  const q=last.q,r=last.r,used=r.results.filter(x=>x.score>0);
+  $('out').classList.remove('hide');
+  const ws=wordsOf(q);
+  $('qwords').innerHTML='Words searched for: '+(ws.length?ws.map(w=>'<b>'+esc(w)+'</b>').join(', '):'<i>none</i>')+'. Small words such as "what" and "is" are ignored. The match score counts matching keywords; it is not a confidence score.';
+  if(!used.length){$('results').innerHTML='<div class="msg bad">The assistant could not find any relevant note. The AI would get no course notes to answer from.</div>'}
+  else{
+    const max=used[0].score;
+    $('results').innerHTML=resCard(used[0],true,max)+(used.length>1?'<details><summary>Other notes found ('+(used.length-1)+')</summary>'+used.slice(1).map(x=>resCard(x,false,max)).join('')+'</details>':'');
+  }
+  $('prompt').textContent=promptFor(q,r);$('copied').textContent='';
+}
+function ask(){
+  const q=$('q').value.trim();
+  if(!$('group').value.trim()){$('gerr').textContent='Enter your group number first.';$('group').focus();return}
+  if(!q){$('qerr').textContent='Type a question first.';return}
+  if(broken&&!fixed){broken=null;attempt=null;added=JSON.parse(JSON.stringify(baseAddedSaved||{}));rebuild()}
+  last={q,r:search(index,q)};
+  $('verdictbox').classList.remove('hide');$('vmsg').innerHTML='';
+  $('fixcard').classList.add('hide');
+  render();
+}
+let baseAddedSaved=null;
+function verdict(ok){
+  if(!last)return;
+  $('verdictbox').classList.add('hide');
+  if(ok){
+    const k=norm(last.q),dup=askedSet.has(k);
+    askedSet.add(k);const n=askedSet.size;$('c1').textContent='('+Math.min(n,3)+' of 3)';
+    if(n>=3)$('t1').classList.add('done');
+    $('vmsg').innerHTML=dup?'<div class="msg info">You already asked this question. Try a different one.</div>':'<div class="msg ok">Good. The search found the right note.'+(n<3?' Ask another question.':' Now try to break it.')+'</div>';
+  } else {
+    const top=last.r.results[0];
+    baseAddedSaved=JSON.parse(JSON.stringify(added));
+    broken={q:last.q,topId:top.score>0?top.note.id:null,wrongLabel:top.score>0?('#'+top.note.id+' '+top.note.topic):'No note found',wrongHits:top.score>0?top.hits:[],p0:$('prompt').textContent};
+    attempt=null;fixed=null;
+    $('t2').classList.add('done');
+    $('vmsg').innerHTML='<div class="msg bad">You broke it. Now fix it below.</div>';
+    $('target').innerHTML='<option value="">Choose a note</option>'+BASE_NOTES.filter(n=>n.id!==broken.topId).map(n=>'<option value="'+n.id+'">#'+n.id+' '+esc(n.topic)+'</option>').join('');
+    $('addw').value='';$('fmsg').innerHTML='';$('confirmbox').classList.add('hide');$('fixcard').classList.remove('hide');$('bacard').classList.add('hide');
+    $('fixcard').scrollIntoView({behavior:'smooth',block:'start'});
+  }
+}
+function applyFix(){
+  if(!broken){$('ferr').textContent='First find a wrong note and press Wrong note.';return}
+  const id=parseInt($('target').value),w=$('addw').value.trim();
+  if(!id){$('ferr').textContent='Choose the correct note.';return}
+  if(!w){$('ferr').textContent='Type the words to add.';return}
+  if(!attempt||attempt.target!==id){added=JSON.parse(JSON.stringify(baseAddedSaved));attempt={target:id,words:''}}
+  added[id]=(added[id]?added[id]+' ':'')+w;attempt.words=(attempt.words?attempt.words+' ':'')+w;
+  rebuild();$('addw').value='';
+  $('q').value=broken.q;last={q:broken.q,r:search(index,broken.q)};render();
+  $('verdictbox').classList.add('hide');$('vmsg').innerHTML='';renderNotes();
+  const top=last.r.results[0];
+  if(top.score>0&&top.note.id===id){
+    $('fmsg').innerHTML='<div class="msg ok">Note #'+id+' is now at the top.</div>';$('confirmbox').classList.remove('hide');
+  } else {
+    $('confirmbox').classList.add('hide');
+    $('fmsg').innerHTML='<div class="msg bad">Not yet. Note #'+id+' is still not at the top. Words added so far: "'+esc(attempt.words)+'". Try adding a word from your question.</div>';
+  }
+}
+function confirmFix(yes){
+  $('confirmbox').classList.add('hide');
+  if(!yes){$('fmsg').innerHTML='<div class="msg info">Choose a different note, or add other words.</div>';return}
+  const top=last.r.results[0],n=attempt.words.split(/\s+/).filter(Boolean).length;
+  fixed={q:broken.q,wrong:broken.wrongLabel,wrongHits:broken.wrongHits,right:'#'+attempt.target+' '+B(attempt.target).topic,rightHits:top.hits,words:attempt.words,n,p0:broken.p0,p1:$('prompt').textContent};
+  $('t3').classList.add('done');
+  $('fmsg').innerHTML='<div class="msg ok">Fixed with '+n+' added word'+(n===1?'':'s')+'.</div>';
+  $('baq').textContent=fixed.q;
+  $('bab').innerHTML=esc(fixed.wrong)+'<div class="small">'+(fixed.wrongHits.length?'Matched: '+fixed.wrongHits.map(esc).join(', '):'No matching words')+'</div>';
+  $('baa').innerHTML=esc(fixed.right)+'<div class="small">Matched: '+fixed.rightHits.map(esc).join(', ')+'</div>';
+  $('baw').textContent=fixed.words+' ('+n+' word'+(n===1?'':'s')+')';
+  $('bacopy').textContent='';$('cerr').textContent='';
+  $('bacard').classList.remove('hide');$('bacard').scrollIntoView({behavior:'smooth',block:'start'});
+  broken=null;attempt=null;
+}
+function copyText(t,el){
+  if(navigator.clipboard){navigator.clipboard.writeText(t).then(()=>$(el).textContent='Copied.',()=>$(el).textContent='Copy did not work. Open "View the AI prompt" and copy by hand.')}
+  else $(el).textContent='Copy did not work. Open "View the AI prompt" and copy by hand.';
+}
+function renderNotes(){$('allnotes').innerHTML=BASE_NOTES.map(n=>'<div class="note"><b>#'+n.id+' '+esc(n.topic)+'.</b> '+esc(n.text)+(added[n.id]?' <span class="added">'+esc(added[n.id])+'</span>':'')+'</div>').join('')}
+function resetAll(){
+  added={};baseAddedSaved=null;rebuild();last=null;broken=null;attempt=null;fixed=null;askedSet=new Set();
+  ['t1','t2','t3','t4'].forEach(t=>$(t).classList.remove('done'));$('c1').textContent='(0 of 3)';
+  ['out','fixcard','bacard'].forEach(t=>$(t).classList.add('hide'));$('q').value='';renderNotes();window.scrollTo(0,0);
+}
+function wrap(ctx,text,x,y,maxW,lh,maxLines){
+  const words=String(text).split(' ');let line='',lines=0;
+  for(let i=0;i<words.length;i++){const w=words[i],t=line?line+' '+w:w;
+    if(ctx.measureText(t).width>maxW&&line){
+      if(lines===maxLines-1){while(ctx.measureText(line+' ...').width>maxW&&line.length)line=line.slice(0,-1);ctx.fillText(line+' ...',x,y);return y+lh}
+      ctx.fillText(line,x,y);y+=lh;lines++;line=w;
+      while(ctx.measureText(line).width>maxW&&line.length>1){let k=line.length;while(k>1&&ctx.measureText(line.slice(0,k)).width>maxW)k--;
+        if(lines===maxLines-1){ctx.fillText(line.slice(0,Math.max(1,k-4))+' ...',x,y);return y+lh}
+        ctx.fillText(line.slice(0,k),x,y);y+=lh;lines++;line=line.slice(k)}
+    } else line=t}
+  ctx.fillText(line,x,y);return y+lh;
+}
+function downloadCard(){
+  const g=$('group').value.trim();
+  if(!g){$('cerr').textContent='Enter your group number first.';return}
+  if(!fixed){$('cerr').textContent='Finish tasks 2 and 3 first.';return}
+  const c=document.createElement('canvas');c.width=1200;c.height=700;const x=c.getContext('2d');
+  const F='"Times New Roman", Times, serif';
+  x.fillStyle='#fff';x.fillRect(0,0,1200,700);x.fillStyle='#7a0019';x.fillRect(0,0,1200,110);
+  const draw=()=>{
+    x.fillStyle='#fff';x.font='bold 44px '+F;x.textAlign='center';x.fillText('My Assistant Card',600,58);
+    x.font='26px '+F;x.fillText('Ask My Course  |  Group '+g,600,94);x.textAlign='left';
+    const rows=[['Our question',fixed.q,'#7a0019'],['Before the fix: top note',fixed.wrong,'#a3201d'],['Words we added','"'+fixed.words+'" ('+fixed.n+' word'+(fixed.n===1?'':'s')+')','#7a0019'],['After the fix: top note',fixed.right,'#1f6b3a']];
+    let y=158;
+    rows.forEach(([h,t,col])=>{x.fillStyle=col;x.font='bold 27px '+F;x.fillText(h,60,y);x.fillStyle='#1d1d1d';x.font='29px '+F;y=wrap(x,t,60,y+38,1080,36,2)+16});
+    x.strokeStyle='#d6d2cc';x.beginPath();x.moveTo(60,y);x.lineTo(1140,y);x.stroke();
+    x.fillStyle='#1d1d1d';x.font='italic 27px '+F;wrap(x,'Same question. Same search. Better notes, better retrieval.',60,y+42,1080,34,1);
+    x.fillStyle='#5a5a5a';x.font='20px '+F;x.fillText('AICTE QIP PG Programme in AI & DS  |  IIIT Kottayam  |  FACTS-H Lab',60,676);
+    const a=document.createElement('a');a.download='assistant-card-group-'+g.replace(/[^\w-]/g,'')+'.png';a.href=c.toDataURL('image/png');a.click();
+    $('t4').classList.add('done');
+  };
+  const l1=new Image(),l2=new Image();let n=0;const done=()=>{if(++n===2)draw()};
+  l1.onload=()=>{x.drawImage(l1,20,18,l1.width*74/l1.height,74);done()};l1.onerror=done;
+  l2.onload=()=>{x.drawImage(l2,1106,18,74,74);done()};l2.onerror=done;
+  l1.src='logo-iiitk-white-text.png';l2.src='logo-factsh-white.png';
+}
+renderNotes();
+</script>
+</body>
+</html>

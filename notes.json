@@ -1,0 +1,167 @@
+[
+ {
+  "id": 1,
+  "topic": "Model and system",
+  "text": "A trained model is only one part of an AI system. The system also needs data collection, checks on the input, a user interface, storage, monitoring and a plan for what happens when the model is wrong."
+ },
+ {
+  "id": 2,
+  "topic": "Goals",
+  "text": "Before building, write down the goal in plain words and decide how success will be measured. For a student early-warning system the goal is to help students who may fail, not just to get high accuracy."
+ },
+ {
+  "id": 3,
+  "topic": "Accuracy",
+  "text": "Accuracy is the share of all predictions that are correct. It can be misleading when one outcome is rare: if only 5 out of 100 students fail, a model that always predicts pass is 95 percent accurate and still useless."
+ },
+ {
+  "id": 4,
+  "topic": "Precision and recall",
+  "text": "Precision asks: of the students the model flagged, how many really needed help? Recall asks: of the students who really needed help, how many did the model flag? Raising one often lowers the other."
+ },
+ {
+  "id": 5,
+  "topic": "Confusion matrix",
+  "text": "A confusion matrix is a small table that counts four results: correct flags, false alarms, missed cases and correct passes. It shows which kind of mistake the model makes, not just how many."
+ },
+ {
+  "id": 6,
+  "topic": "Trade-offs",
+  "text": "Choosing a model is a trade-off. A simple model such as a decision tree is easy to explain and fast; a large neural network may be more accurate but needs more data, more computing power and is harder to explain."
+ },
+ {
+  "id": 7,
+  "topic": "Mistakes",
+  "text": "Every model makes mistakes. A false alarm flags someone who did not need help; a missed case fails to flag someone who did. Decide in advance which mistake is worse for your problem."
+ },
+ {
+  "id": 8,
+  "topic": "Threshold",
+  "text": "Most models give a score, and a threshold turns the score into a decision. Lowering the threshold catches more real cases but also raises more false alarms."
+ },
+ {
+  "id": 9,
+  "topic": "Handling mistakes",
+  "text": "Design for mistakes: let users correct the AI, show how sure the model is, send unclear cases to a person, and keep a record so errors can be studied later."
+ },
+ {
+  "id": 10,
+  "topic": "Architecture",
+  "text": "The usual parts of an AI system are: data source, preprocessing, the model service, an interface that calls it, storage of predictions, and monitoring. Drawing these boxes helps find where a failure can happen."
+ },
+ {
+  "id": 11,
+  "topic": "Cloud or device",
+  "text": "A model can run in the cloud or on the device itself. The cloud gives more computing power; running on the phone or machine can work without internet, can reduce delay and can help keep data private, although it does not guarantee either."
+ },
+ {
+  "id": 12,
+  "topic": "Batch or online",
+  "text": "Batch prediction runs on many records together at fixed times, such as every night. Online prediction answers one request at a time, immediately, such as when a teacher opens a student's page."
+ },
+ {
+  "id": 13,
+  "topic": "Deployment",
+  "text": "Deployment means putting the model into real use. Save the trained model, give each release a version number, check every input before prediction, and keep the old version ready in case the new one fails."
+ },
+ {
+  "id": 14,
+  "topic": "Drift",
+  "text": "After launch, the data can slowly change, for example when attendance rules change or a new batch of students joins. This is called drift. The model may then perform worse even though nobody changed the code."
+ },
+ {
+  "id": 15,
+  "topic": "Monitoring",
+  "text": "Monitoring means watching the model after launch: how many cases it flags each week, how its inputs are changing and how often it is right. When the numbers move unexpectedly, retrain or roll back."
+ },
+ {
+  "id": 16,
+  "topic": "Domain-specific AI",
+  "text": "A general model does not know your field. Medical, civil or agricultural data look different, need expert labelling, have different costs of mistakes and may need approval from a regulator."
+ },
+ {
+  "id": 17,
+  "topic": "Transfer learning",
+  "text": "Transfer learning reuses a model already trained on millions of general images and retrains only the last layer, or a few more layers, on a small set of photos from your field, such as tomato leaves. It saves data and time."
+ },
+ {
+  "id": 18,
+  "topic": "Lab and field",
+  "text": "A model can score very well on clean laboratory photos and badly on real field photos with mixed backgrounds, shadows and different cameras. Always test on data that looks like the real place of use."
+ },
+ {
+  "id": 19,
+  "topic": "Fairness",
+  "text": "An AI system is unfair when it works worse, or makes more harmful mistakes, for one group of people than for another, for example day scholars compared with hostel students."
+ },
+ {
+  "id": 20,
+  "topic": "Proxy",
+  "text": "Deleting a sensitive column does not remove bias if another column carries the same information. Travel time, for example, can act as a proxy for where a student lives."
+ },
+ {
+  "id": 21,
+  "topic": "Fairness measures",
+  "text": "Different fairness measures, such as equal flag rates and equal miss rates across groups, usually cannot all be met at the same time. The team must choose which one matters most and say why."
+ },
+ {
+  "id": 22,
+  "topic": "Explainability",
+  "text": "Explainability means showing which factors influenced a model's prediction, so a person can check it. An explanation does not necessarily show the true cause. It answers three questions: what did the model learn, why did it predict this case, and can the explanation help a decision?"
+ },
+ {
+  "id": 23,
+  "topic": "Heatmap",
+  "text": "For images, Grad-CAM produces a heatmap showing which part of the photo influenced the prediction most. A heatmap shows what influenced the model; it does not prove that the prediction is correct."
+ },
+ {
+  "id": 24,
+  "topic": "Smallest change",
+  "text": "A counterfactual explanation tells the smallest change that would flip the decision, for example: if attendance rose from 62 to 75 percent, the student would no longer be flagged."
+ },
+ {
+  "id": 25,
+  "topic": "Trust",
+  "text": "Over-reliance happens when people accept the AI's suggestion even when it is wrong. Showing confidence alone does not fix this. Good design also gives reasons, shows when the AI is often wrong and asks the person to decide, so that trust matches how reliable the AI really is."
+ },
+ {
+  "id": 26,
+  "topic": "Human role",
+  "text": "AI can automate a decision, prompt a person with a suggestion, or only annotate information for a person to use. For high-stakes decisions about students or patients, a person should make the final decision."
+ },
+ {
+  "id": 27,
+  "topic": "Reading text",
+  "text": "To read text, a language model first splits it into small pieces called tokens and turns each token into a list of numbers. Words and sentences with similar meanings tend to get similar numbers, and the surrounding words also change the meaning."
+ },
+ {
+  "id": 28,
+  "topic": "Made-up answers",
+  "text": "A chatbot predicts the next likely words; by itself it does not look up facts. It can produce confident, fluent answers that are false, including references to papers or court cases that do not exist. Some chatbots also search the web, but their answers can still be wrong. Always verify."
+ },
+ {
+  "id": 29,
+  "topic": "Answering from notes",
+  "text": "A course assistant can first search a set of notes for the passages closest to the question and then ask a language model to answer only from those passages. This is called retrieval-augmented generation."
+ },
+ {
+  "id": 30,
+  "topic": "Seeing",
+  "text": "Vision models do three kinds of work: classification says what is in the whole picture, detection draws a box around each object, and segmentation labels every pixel, such as road, building or water in a satellite image."
+ },
+ {
+  "id": 31,
+  "topic": "Sensors",
+  "text": "Robots and self-driving vehicles sense the world with cameras, LiDAR and radar. Cameras are cheap but struggle in rain and darkness, LiDAR measures distance precisely but costs more, and radar works in fog but gives less detail."
+ },
+ {
+  "id": 32,
+  "topic": "Sense, plan, act",
+  "text": "A robot works in a loop: sense the surroundings, plan the next move, act, and then sense again. A robot that follows a fixed plan without sensing again will fail when something in the room moves."
+ },
+ {
+  "id": 33,
+  "topic": "Safety stop",
+  "text": "When a robot cannot tell what is ahead, the safe choice is to stop and wait or ask a person. Warehouse and hospital robots are designed to stop when someone blocks their path."
+ }
+]
